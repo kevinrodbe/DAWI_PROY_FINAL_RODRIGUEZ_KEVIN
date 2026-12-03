@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: DAWI_PF_RODRIGUEZ_KEVIN
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dawi_pf_rodriguez_kevin}
+    username: ${DB_USERNAME:myuser}
+    password: ${DB_PASSWORD:secret}
