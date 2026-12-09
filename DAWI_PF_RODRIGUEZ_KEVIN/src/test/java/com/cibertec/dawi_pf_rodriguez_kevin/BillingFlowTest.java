@@ -94,6 +94,32 @@ class BillingFlowTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void paysWholeItemsOnlyOnce() throws Exception {
+        long first = createdId("/debts", """
+                {"conceptId":%d,"stallId":%d,"period":"2026-11","amount":25.5}
+                """.formatted(conceptId, stallId));
+        long second = createdId("/debts", """
+                {"conceptId":%d,"memberId":%d,"period":"2026-12","amount":10}
+                """.formatted(conceptId, memberId));
+        String template = """
+                {"memberId":%d,"debtIds":[%s]}
+                """;
+
+        send("/payments", template.formatted(memberId, "")).andExpect(status().isBadRequest());
+        send("/payments", template.formatted(memberId, "999")).andExpect(status().isNotFound());
+        send("/payments", template.formatted(999, String.valueOf(first))).andExpect(status().isBadRequest());
+
+        long paymentId = createdId("/payments", template.formatted(memberId, first + "," + second));
+
+        mockMvc.perform(get("/api/v1/payments/" + paymentId))
+                .andExpect(jsonPath("$.total").value(35.5))
+                .andExpect(jsonPath("$.items.length()").value(2))
+                .andExpect(jsonPath("$.items[0].status").value("PAID"));
+        send("/payments", template.formatted(memberId, String.valueOf(first))).andExpect(status().isConflict());
+        mockMvc.perform(get("/api/v1/payments/999")).andExpect(status().isNotFound());
+    }
+
     private ResultActions send(String path, String body) throws Exception {
         return mockMvc.perform(post("/api/v1" + path).contentType(MediaType.APPLICATION_JSON).content(body));
     }

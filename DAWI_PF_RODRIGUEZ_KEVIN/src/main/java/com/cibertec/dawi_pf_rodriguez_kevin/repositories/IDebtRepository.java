@@ -23,6 +23,16 @@ public interface IDebtRepository extends JpaRepository<DebtEntity, Long> {
     List<DebtEntity> search(@Param("memberId") Long memberId, @Param("status") DebtStatus status);
 
     @Query("""
+            select debt from DebtEntity debt
+            join fetch debt.concept
+            join fetch debt.member
+            left join fetch debt.stall
+            where debt.payment.id = :paymentId
+            order by debt.id
+            """)
+    List<DebtEntity> findByPayment(@Param("paymentId") Long paymentId);
+
+    @Query("""
             select debt.chargeKey from DebtEntity debt
             where debt.concept.id = :conceptId and debt.period = :period
             """)

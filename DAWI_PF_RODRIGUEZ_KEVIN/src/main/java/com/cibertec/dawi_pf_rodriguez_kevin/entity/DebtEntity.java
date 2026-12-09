@@ -60,6 +60,10 @@ public class DebtEntity {
     @Column(nullable = false, unique = true, length = 80)
     private String chargeKey;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "payment_id")
+    private PaymentEntity payment;
+
     @Version
     private Long version;
 }
