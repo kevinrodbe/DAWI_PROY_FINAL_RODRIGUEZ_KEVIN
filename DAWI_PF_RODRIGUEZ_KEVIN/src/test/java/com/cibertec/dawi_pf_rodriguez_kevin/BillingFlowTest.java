@@ -120,6 +120,34 @@ class BillingFlowTest {
         mockMvc.perform(get("/api/v1/payments/999")).andExpect(status().isNotFound());
     }
 
+    @Test
+    void reportsPendingDebtsAndDailyCash() throws Exception {
+        long paid = createdId("/debts", """
+                {"conceptId":%d,"stallId":%d,"period":"2026-11","amount":25.5}
+                """.formatted(conceptId, stallId));
+        createdId("/debts", """
+                {"conceptId":%d,"memberId":%d,"period":"2026-12","amount":10}
+                """.formatted(conceptId, memberId));
+        createdId("/payments", """
+                {"memberId":%d,"debtIds":[%d]}
+                """.formatted(memberId, paid));
+
+        mockMvc.perform(get("/api/v1/reports/daily-cash"))
+                .andExpect(jsonPath("$.total").value(25.5))
+                .andExpect(jsonPath("$.totalsByConcept[0].conceptName").value("Limpieza"))
+                .andExpect(jsonPath("$.payments[0].items.length()").value(1));
+        mockMvc.perform(get("/api/v1/reports/daily-cash").param("date", "2000-01-01"))
+                .andExpect(jsonPath("$.total").value(0))
+                .andExpect(jsonPath("$.payments.length()").value(0));
+        mockMvc.perform(get("/api/v1/reports/debts-by-member"))
+                .andExpect(jsonPath("$.total").value(10.0))
+                .andExpect(jsonPath("$.members[0].memberName").value("Ana Lopez"));
+        mockMvc.perform(get("/api/v1/reports/debts-by-member").param("memberId", "999"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/v1/reports/daily-cash").param("date", "bad"))
+                .andExpect(status().isBadRequest());
+    }
+
     private ResultActions send(String path, String body) throws Exception {
         return mockMvc.perform(post("/api/v1" + path).contentType(MediaType.APPLICATION_JSON).content(body));
     }
