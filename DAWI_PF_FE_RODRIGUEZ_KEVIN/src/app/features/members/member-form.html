@@ -1,0 +1,45 @@
+<h1>{{ id() ? 'Editar socio' : 'Nuevo socio' }}</h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="grid">
+    <label>
+      Documento
+      <input type="text" formControlName="documentNumber" />
+      @if (form.controls.documentNumber.touched && form.controls.documentNumber.invalid) {
+        <small class="error">Ingresa entre 8 y 11 dígitos</small>
+      }
+    </label>
+    <label>
+      Nombres
+      <input type="text" formControlName="firstName" />
+      @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+        <small class="error">Los nombres son obligatorios</small>
+      }
+    </label>
+    <label>
+      Apellidos
+      <input type="text" formControlName="lastName" />
+      @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+        <small class="error">Los apellidos son obligatorios</small>
+      }
+    </label>
+    <label>
+      Teléfono (opcional)
+      <input type="text" formControlName="phone" />
+      @if (form.controls.phone.touched && form.controls.phone.invalid) {
+        <small class="error">Máximo 15 caracteres</small>
+      }
+    </label>
+    <label>
+      Correo (opcional)
+      <input type="email" formControlName="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="error">El correo no es válido</small>
+      }
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">Guardar</button>
+    <a class="button secondary" routerLink="/members">Cancelar</a>
+  </div>
+</form>

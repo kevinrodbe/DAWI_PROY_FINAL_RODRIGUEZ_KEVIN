@@ -1,0 +1,33 @@
+<h1>{{ id() ? 'Editar puesto' : 'Nuevo puesto' }}</h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="grid">
+    <label>
+      Código
+      <input type="text" formControlName="code" />
+      @if (form.controls.code.touched && form.controls.code.invalid) {
+        <small class="error">El código es obligatorio (máximo 20 caracteres)</small>
+      }
+    </label>
+    <label>
+      Descripción (opcional)
+      <input type="text" formControlName="description" />
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <small class="error">Máximo 150 caracteres</small>
+      }
+    </label>
+    <label>
+      Dueño
+      <select formControlName="memberId">
+        <option [ngValue]="null">Asociación</option>
+        @for (member of members(); track member.id) {
+          <option [ngValue]="member.id">{{ member.lastName }}, {{ member.firstName }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">Guardar</button>
+    <a class="button secondary" routerLink="/stalls">Cancelar</a>
+  </div>
+</form>
