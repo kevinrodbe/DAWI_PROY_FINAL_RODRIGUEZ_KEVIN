@@ -1,0 +1,18 @@
+<header class="topbar">
+  <strong>Asociación de comerciantes</strong>
+  <nav>
+    @for (link of links; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+    }
+  </nav>
+</header>
+
+<main>
+  @if (notifier.current(); as notification) {
+    <div class="notification {{ notification.type }}" role="alert">
+      <span>{{ notification.text }}</span>
+      <button type="button" class="link" (click)="notifier.clear()">Cerrar</button>
+    </div>
+  }
+  <router-outlet />
+</main>

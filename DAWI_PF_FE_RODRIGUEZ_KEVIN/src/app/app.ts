@@ -1,0 +1,13 @@
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NOTIFIER } from './core/notifications/notifier';
+
+@Component({
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly notifier = inject(NOTIFIER);
+  protected readonly links = [{ path: '/home', label: 'Inicio' }];
+}
