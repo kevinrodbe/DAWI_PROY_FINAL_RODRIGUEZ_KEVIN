@@ -1,0 +1,49 @@
+<h1>Motivos de cobro</h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <h2>{{ editingId() ? 'Editar motivo' : 'Nuevo motivo' }}</h2>
+  <div class="grid">
+    <label>
+      Nombre
+      <input formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <small class="error">El nombre es obligatorio (máximo 80 caracteres)</small>
+      }
+    </label>
+    <label>
+      Descripción (opcional)
+      <input formControlName="description" />
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">Guardar</button>
+    @if (editingId()) {
+      <button type="button" class="secondary cancel" (click)="cancel()">Cancelar</button>
+    }
+  </div>
+</form>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (concept of concepts(); track concept.id) {
+        <tr>
+          <td>{{ concept.name }}</td>
+          <td>{{ concept.description }}</td>
+          <td><button type="button" class="link edit" (click)="edit(concept)">Editar</button></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3" class="empty">No hay motivos de cobro registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -27,5 +27,21 @@ export const routes: Routes = [
     path: 'stalls/:id',
     loadComponent: () => import('./features/stalls/stall-form').then((m) => m.StallForm),
   },
+  {
+    path: 'concepts',
+    loadComponent: () => import('./features/concepts/concept-page').then((m) => m.ConceptPage),
+  },
+  {
+    path: 'debts',
+    loadComponent: () => import('./features/debts/debt-list').then((m) => m.DebtList),
+  },
+  {
+    path: 'debts/new',
+    loadComponent: () => import('./features/debts/debt-form').then((m) => m.DebtForm),
+  },
+  {
+    path: 'debts/bulk',
+    loadComponent: () => import('./features/debts/bulk-debt-form').then((m) => m.BulkDebtForm),
+  },
   { path: '**', redirectTo: 'home' },
 ];

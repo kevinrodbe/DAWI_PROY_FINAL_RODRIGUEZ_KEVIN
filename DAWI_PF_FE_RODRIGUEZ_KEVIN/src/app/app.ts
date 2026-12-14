@@ -13,5 +13,7 @@ export class App {
     { path: '/home', label: 'Inicio' },
     { path: '/members', label: 'Socios' },
     { path: '/stalls', label: 'Puestos' },
+    { path: '/concepts', label: 'Motivos' },
+    { path: '/debts', label: 'Deudas' },
   ];
 }

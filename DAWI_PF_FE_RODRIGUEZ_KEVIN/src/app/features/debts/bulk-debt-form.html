@@ -1,0 +1,59 @@
+<h1>Carga masiva de deudas</h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="grid">
+    <label>
+      Motivo
+      <select formControlName="conceptId">
+        <option [ngValue]="null" disabled>Selecciona un motivo</option>
+        @for (concept of concepts(); track concept.id) {
+          <option [ngValue]="concept.id">{{ concept.name }}</option>
+        }
+      </select>
+      @if (form.controls.conceptId.touched && form.controls.conceptId.invalid) {
+        <small class="error">Selecciona un motivo</small>
+      }
+    </label>
+    <label>
+      Periodo
+      <input type="month" formControlName="period" />
+      @if (form.controls.period.touched && form.controls.period.invalid) {
+        <small class="error">El periodo es obligatorio</small>
+      }
+    </label>
+    <label>
+      Monto (S/)
+      <input type="number" min="0.01" step="0.01" formControlName="amount" />
+      @if (form.controls.amount.touched && form.controls.amount.invalid) {
+        <small class="error">Ingresa un monto mayor que cero</small>
+      }
+    </label>
+    <label>
+      Generar para
+      <select formControlName="target">
+        <option value="ALL_MEMBER_STALLS">Todos los puestos de socios</option>
+        <option value="ALL_MEMBERS">Todos los socios</option>
+        <option value="SELECTED_STALLS">Puestos seleccionados</option>
+      </select>
+    </label>
+  </div>
+  @if (form.controls.target.value === 'SELECTED_STALLS') {
+    <h2>Puestos</h2>
+    <div class="grid">
+      @for (stall of memberStalls(); track stall.id) {
+        <label>
+          <span>{{ stall.code }} - {{ stall.ownerName }}</span>
+          <input
+            type="checkbox"
+            [checked]="selectedStalls().has(stall.id)"
+            (change)="toggle(stall.id)"
+          />
+        </label>
+      }
+    </div>
+  }
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">Generar deudas</button>
+    <a class="button secondary" routerLink="/debts">Cancelar</a>
+  </div>
+</form>

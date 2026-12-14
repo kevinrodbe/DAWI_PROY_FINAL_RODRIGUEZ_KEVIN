@@ -1,0 +1,58 @@
+<div class="toolbar">
+  <h1>Deudas</h1>
+  <div class="actions">
+    <a class="button secondary" routerLink="/debts/new">Nueva deuda</a>
+    <a class="button" routerLink="/debts/bulk">Carga masiva</a>
+  </div>
+</div>
+
+<form class="card grid" [formGroup]="filter">
+  <label>
+    Socio
+    <select formControlName="memberId">
+      <option [ngValue]="null">Todos</option>
+      @for (member of members(); track member.id) {
+        <option [ngValue]="member.id">{{ member.lastName }}, {{ member.firstName }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Estado
+    <select formControlName="status">
+      <option [ngValue]="null">Todos</option>
+      <option ngValue="PENDING">Pendiente</option>
+      <option ngValue="PAID">Pagado</option>
+    </select>
+  </label>
+</form>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Socio</th>
+        <th>Puesto</th>
+        <th>Motivo</th>
+        <th>Periodo</th>
+        <th>Estado</th>
+        <th class="number">Monto</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (debt of debts(); track debt.id) {
+        <tr>
+          <td>{{ debt.memberName }}</td>
+          <td>{{ debt.stallCode ?? '—' }}</td>
+          <td>{{ debt.conceptName }}</td>
+          <td>{{ debt.period }}</td>
+          <td>{{ debt.status === 'PAID' ? 'Pagado' : 'Pendiente' }}</td>
+          <td class="number">{{ debt.amount | currency: 'PEN' : 'S/ ' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">No hay deudas para los filtros elegidos.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
