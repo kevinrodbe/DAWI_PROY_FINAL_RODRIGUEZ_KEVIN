@@ -1,0 +1,48 @@
+<div class="toolbar">
+  <h1>Reporte de deudas por socio</h1>
+  <button type="button" class="secondary no-print" (click)="print()">Imprimir</button>
+</div>
+
+<div class="card no-print">
+  <label>
+    Socio
+    <select [formControl]="memberId">
+      <option [ngValue]="null">Todos</option>
+      @for (member of members(); track member.id) {
+        <option [ngValue]="member.id">{{ member.lastName }}, {{ member.firstName }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (report(); as debts) {
+  <h2>Total pendiente: {{ debts.total | currency: 'PEN' : 'S/ ' }}</h2>
+
+  @for (member of debts.members; track member.memberId) {
+    <section class="card table-wrapper">
+      <h2>{{ member.memberName }} · {{ member.total | currency: 'PEN' : 'S/ ' }}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Motivo</th>
+            <th>Puesto</th>
+            <th>Periodo</th>
+            <th class="number">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of member.items; track item.id) {
+            <tr>
+              <td>{{ item.conceptName }}</td>
+              <td>{{ item.stallCode ?? '—' }}</td>
+              <td>{{ item.period }}</td>
+              <td class="number">{{ item.amount | currency: 'PEN' : 'S/ ' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  } @empty {
+    <p class="empty">No hay deudas pendientes.</p>
+  }
+}

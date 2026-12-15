@@ -47,5 +47,14 @@ export const routes: Routes = [
     path: 'payments',
     loadComponent: () => import('./features/payments/payment-page').then((m) => m.PaymentPage),
   },
+  {
+    path: 'reports/daily-cash',
+    loadComponent: () =>
+      import('./features/reports/daily-cash-report').then((m) => m.DailyCashReport),
+  },
+  {
+    path: 'reports/debts',
+    loadComponent: () => import('./features/reports/debt-report').then((m) => m.DebtReport),
+  },
   { path: '**', redirectTo: 'home' },
 ];
