@@ -1,0 +1,95 @@
+<h1 class="no-print">Pagos</h1>
+
+<div class="card no-print">
+  <label>
+    Socio
+    <select [formControl]="memberId">
+      <option [ngValue]="null" disabled>Selecciona un socio</option>
+      @for (member of members(); track member.id) {
+        <option [ngValue]="member.id">{{ member.lastName }}, {{ member.firstName }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (receipt(); as payment) {
+  <section class="card receipt">
+    <h2>Constancia de pago {{ payment.receiptNumber }}</h2>
+    <p>{{ payment.memberName }} · {{ payment.paidAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+    <table>
+      <tbody>
+        @for (item of payment.items; track item.id) {
+          <tr>
+            <td>{{ item.conceptName }}</td>
+            <td>{{ item.stallCode ?? '—' }}</td>
+            <td>{{ item.period }}</td>
+            <td class="number">{{ item.amount | currency: 'PEN' : 'S/ ' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="number">
+      <strong>Total: {{ payment.total | currency: 'PEN' : 'S/ ' }}</strong>
+    </p>
+    <button type="button" class="secondary no-print print" (click)="print()">Imprimir</button>
+  </section>
+}
+
+@if (memberId.value !== null) {
+  <div class="table-wrapper no-print">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              class="select-all"
+              aria-label="Seleccionar todos"
+              [checked]="debts().length > 0 && selectedIds().size === debts().length"
+              (change)="toggleAll()"
+            />
+          </th>
+          <th>Motivo</th>
+          <th>Puesto</th>
+          <th>Periodo</th>
+          <th class="number">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (debt of debts(); track debt.id) {
+          <tr>
+            <td>
+              <input
+                type="checkbox"
+                class="item"
+                [attr.aria-label]="'Pagar ' + debt.conceptName + ' ' + debt.period"
+                [checked]="selectedIds().has(debt.id)"
+                (change)="toggle(debt.id)"
+              />
+            </td>
+            <td>{{ debt.conceptName }}</td>
+            <td>{{ debt.stallCode ?? '—' }}</td>
+            <td>{{ debt.period }}</td>
+            <td class="number">{{ debt.amount | currency: 'PEN' : 'S/ ' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">El socio no tiene deudas pendientes.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="toolbar no-print">
+    <strong class="total">Total a pagar: {{ total() | currency: 'PEN' : 'S/ ' }}</strong>
+    <button
+      type="button"
+      class="pay"
+      [disabled]="selectedIds().size === 0 || paying()"
+      (click)="pay()"
+    >
+      Confirmar pago
+    </button>
+  </div>
+}

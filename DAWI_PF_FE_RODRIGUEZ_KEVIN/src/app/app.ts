@@ -15,5 +15,6 @@ export class App {
     { path: '/stalls', label: 'Puestos' },
     { path: '/concepts', label: 'Motivos' },
     { path: '/debts', label: 'Deudas' },
+    { path: '/payments', label: 'Pagos' },
   ];
 }

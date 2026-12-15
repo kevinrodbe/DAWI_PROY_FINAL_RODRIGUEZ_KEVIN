@@ -43,5 +43,9 @@ export const routes: Routes = [
     path: 'debts/bulk',
     loadComponent: () => import('./features/debts/bulk-debt-form').then((m) => m.BulkDebtForm),
   },
+  {
+    path: 'payments',
+    loadComponent: () => import('./features/payments/payment-page').then((m) => m.PaymentPage),
+  },
   { path: '**', redirectTo: 'home' },
 ];
