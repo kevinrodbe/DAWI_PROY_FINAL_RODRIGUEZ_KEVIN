@@ -10,7 +10,6 @@ import { NOTIFIER } from './core/notifications/notifier';
 export class App {
   protected readonly notifier = inject(NOTIFIER);
   protected readonly links = [
-    { path: '/home', label: 'Inicio' },
     { path: '/members', label: 'Socios' },
     { path: '/stalls', label: 'Puestos' },
     { path: '/concepts', label: 'Motivos' },

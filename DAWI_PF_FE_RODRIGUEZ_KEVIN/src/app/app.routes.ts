@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'home' },
-  { path: 'home', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
+  { path: '', pathMatch: 'full', redirectTo: 'members' },
   {
     path: 'members',
     loadComponent: () => import('./features/members/member-list').then((m) => m.MemberList),
@@ -56,5 +55,5 @@ export const routes: Routes = [
     path: 'reports/debts',
     loadComponent: () => import('./features/reports/debt-report').then((m) => m.DebtReport),
   },
-  { path: '**', redirectTo: 'home' },
+  { path: '**', redirectTo: 'members' },
 ];
