@@ -140,6 +140,12 @@ input[type='checkbox'] {
   height: 1.1rem;
 }
 
+.check {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+}
+
 small.error {
   color: var(--danger);
 }
